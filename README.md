@@ -31,7 +31,7 @@ Todos los comandos se ejecutan desde la raíz del proyecto:
 
 ## Deploy
 
-El sitio es completamente estático. El workflow de GitHub Actions compila `dist/` y lo publica en GitHub Pages (<https://gitsanmartin.github.io/>).
+El sitio es completamente estático. El workflow de GitHub Actions compila `dist/` y lo publica en GitHub Pages (<https://gitsanmartin.github.io/porfolio/>).
 
 > [!NOTE]
 >
