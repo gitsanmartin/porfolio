@@ -1,27 +1,37 @@
 <div align="center">
 <h2>
-    Simple portafolio personal y minimalista
+    Portafolio personal minimalista
 </h2>
 </div>
+
+Sitio estático generado con Astro a partir de un CV en formato [JSON Resume](https://jsonresume.org/schema/).
 
 ## Stack
 
 - [**Astro**](https://astro.build/) - El framework web de la nueva época.
-- [**Typescript**](https://www.typescriptlang.org/) - JavaScript con sintaxis de tipado.
-- [**Hotkeypad**](https://github.com/jesubohr/hotkeypad) - Menu desplegable con atajos de teclado hecho con Vanilla JS. Inspirado en el diseño y funcionalidad de [**NinjaKeys**](https://github.com/ssleptsov/ninja-keys).
+- [**TypeScript**](https://www.typescriptlang.org/) - JavaScript con sintaxis de tipado.
+- [**Hotkeypad**](https://github.com/jesubohr/hotkeypad) - Paleta de comandos con atajos de teclado hecha con Vanilla JS.
+
+## Requisitos
+
+- Node.js **22.12.0** o superior (ver `.nvmrc`).
+- pnpm.
 
 ## 🧞 Comandos
 
-Todos los comandos se ejecutan desde la raíz del proyecto, desde una terminal:
+Todos los comandos se ejecutan desde la raíz del proyecto:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+| Comando                   | Acción                                                  |
+| :------------------------ | :------------------------------------------------------ |
+| `pnpm install`            | Instala las dependencias                                |
+| `pnpm dev`                | Inicia el servidor local en `localhost:4321`            |
+| `pnpm build`              | Comprueba los tipos y genera el sitio en `./dist/`      |
+| `pnpm preview`            | Previsualiza el build antes de publicar                 |
+| `pnpm astro ...`          | Ejecuta comandos de la CLI, por ejemplo `astro check`   |
+
+## Deploy
+
+El sitio es completamente estático. El workflow de GitHub Actions compila `dist/` y lo publica en GitHub Pages (<https://gitsanmartin.github.io/porfolio/>).
 
 > [!NOTE]
 >

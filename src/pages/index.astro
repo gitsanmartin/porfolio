@@ -10,11 +10,14 @@ import Skills from "@/components/sections/Skills.astro";
 import KeyboardManager from "@/components/KeyboardManager.astro";
 
 import { basics } from "@cv";
-const { name, label } = basics;
+
+const { name, label, summary } = basics;
+const description =
+  summary.length > 155 ? `${summary.slice(0, 152).trimEnd()}…` : summary;
 ---
 
-<Layout title={`Portafolio de ${name} - ${label}`}>
-  <main>
+<Layout title={`Portafolio de ${name} - ${label}`} description={description}>
+  <main id="main">
     <Hero />
     <About />
     <Experience />
@@ -23,18 +26,19 @@ const { name, label } = basics;
     <Skills />
     <KeyboardManager />
   </main>
-
-  <style>
-    main {
-      padding: 4rem;
-      margin: auto;
-      width: 100%;
-    }
-
-    @media (width <= 700px) {
-      main {
-        padding: 2rem;
-      }
-    }
-  </style>
 </Layout>
+
+<style>
+  main {
+    margin: 0 auto;
+    max-width: 860px;
+    padding: 4rem 2rem 8rem;
+    width: 100%;
+  }
+
+  @media (width <= 700px) {
+    main {
+      padding: 2.5rem 1.25rem 7rem;
+    }
+  }
+</style>

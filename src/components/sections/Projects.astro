@@ -8,44 +8,48 @@ import { projects } from "@cv";
 <Section title="Proyectos">
   <ul>
     {
-      projects.map(
-        ({ url, description, highlights, name, isActive, github }) => {
-          return (
-            <li>
-              <article>
-                <header>
-                  <h3>
+      projects.map(({ url, description, highlights, name, isActive, github }) => {
+        return (
+          <li>
+            <article>
+              <header>
+                <h3>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`Ver el proyecto ${name}`}
+                  >
+                    {name}
+                  </a>
+                  {isActive && (
+                    <span class="active-dot" title="Proyecto activo">
+                      •
+                    </span>
+                  )}
+                  {github && (
                     <a
-                      href={url}
+                      class="github-code-link"
+                      href={github}
                       target="_blank"
-                      title={`Ver el proyecto ${name}`}
+                      rel="noopener noreferrer"
+                      title={`Ver código fuente del proyecto ${name}`}
                     >
-                      {name}
+                      <GitHub />
                     </a>
-                    {isActive && <span>•</span>}
-                    {github && (
-                      <a
-                        class="github-code-link"
-                        href={github}
-                        target="_blank"
-                        title={`Ver código fuente del proyecto ${name}`}
-                      >
-                        <GitHub />
-                      </a>
-                    )}
-                  </h3>
-                  <p>{description}</p>
-                </header>
-                <footer>
-                  {highlights.map((highlight) => {
-                    return <span>{highlight}</span>;
-                  })}
-                </footer>
-              </article>
-            </li>
-          );
-        }
-      )
+                  )}
+                </h3>
+                <p>{description}</p>
+              </header>
+              <footer>
+                {highlights.map((highlight) => {
+                  return <span>{highlight}</span>;
+                })}
+              </footer>
+            </article>
+          </li>
+        );
+      })
     }
   </ul>
 </Section>
@@ -53,19 +57,31 @@ import { projects } from "@cv";
 <style>
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1rem;
-    margin-inline: -16px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   }
 
   article {
-    border-radius: 8px;
-    border: 1px solid #f2f2f2;
-    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     display: flex;
     flex-direction: column;
-    padding: 16px;
+    gap: 1rem;
     height: 100%;
+    padding: 1.25rem;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  article:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+    transform: translateY(-3px);
   }
 
   article header {
@@ -73,78 +89,71 @@ import { projects } from "@cv";
   }
 
   article h3 {
-    margin-bottom: 4px;
+    align-items: center;
+    display: flex;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
   }
 
   article a {
-    color: #111;
+    color: var(--text);
   }
 
   article a:hover {
-    text-decoration: underline;
+    color: var(--accent);
   }
 
   article p {
-    font-size: 0.75rem;
-    line-height: 1.2rem;
-    margin-bottom: 4px;
+    font-size: 0.8rem;
+    line-height: 1.55;
   }
 
-  article h3 span {
-    color: rgb(0, 188, 47);
-    animation-name: flicker;
-    animation-duration: 3s;
-    animation-timing-function: ease-in;
-    animation-iteration-count: infinite;
+  .active-dot {
+    animation: flicker 3s ease-in infinite;
+    color: var(--success);
+    font-size: 1rem;
+    margin-left: 0.35rem;
   }
 
   footer {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
-    font-size: 0.6rem;
+    gap: 0.35rem;
   }
 
   footer span {
-    border-radius: 6px;
-    background: #eee;
-    color: #444;
-    font-size: 0.6rem;
-    font-weight: 500;
-    padding: 0.2rem 0.6rem;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 0.15rem 0.55rem;
   }
 
   .github-code-link {
-    margin-left: 5px;
+    color: var(--text-subtle);
+    display: inline-flex;
+    margin-left: 0.4rem;
+  }
+
+  .github-code-link:hover {
+    color: var(--accent);
   }
 
   @keyframes flicker {
-    0% {
+    0%,
+    100% {
       opacity: 1;
     }
     50% {
       opacity: 0.25;
     }
-    100% {
-      opacity: 1;
-    }
-  }
-
-  @media (width <= 700px) {
-    ul {
-      margin-inline: 0px;
-    }
-
-    article {
-      border: none;
-      box-shadow: 0 1px 1px #f2f2f2;
-      padding: 0 0 16px 0;
-    }
   }
 
   @media print {
-    article h3 span {
-      animation-name: none;
+    .active-dot {
+      animation: none;
     }
   }
 </style>

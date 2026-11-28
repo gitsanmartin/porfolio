@@ -6,34 +6,33 @@ import IconMail from "@/components/icons/Mail.astro";
 import IconPhone from "@/components/icons/Phone.astro";
 import Github from "@/components/icons/Github.astro";
 
-import type { SocialIcon } from "@/types";
-
 const { name, label, image, location, profiles, phone, email } = basics;
 const { city, region } = location;
 
-const SOCIAL_ICONS: SocialIcon = {
-  Github,
-};
+const socialIcons = { Github } as const;
 
-const linkedInfo = profiles.find(({ network }) => network === "LinkedIn");
-const linkedUrl = linkedInfo?.url;
+const socialProfiles = profiles.filter(
+  (profile): profile is typeof profile & { network: keyof typeof socialIcons } =>
+    profile.network in socialIcons,
+);
 
-const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ");
+const printInfo = [email, phone, ...socialProfiles.map(({ url }) => url)]
+  .filter(Boolean)
+  .join(" • ");
 ---
 
 <Section>
   <div class="container">
     <div class="info">
+      <p class="eyebrow">Hola, soy</p>
       <h1>{name}</h1>
       <h2>{label}</h2>
-      <span>
+      <span class="location">
         <IconWordMap />
         {city}, {region}
       </span>
-      <footer class="print">
-        {printInfo}
-      </footer>
-      <footer class="no-print">
+      <footer class="print">{printInfo}</footer>
+      <footer class="no-print" aria-label="Medios de contacto">
         {
           email && (
             <a
@@ -59,8 +58,8 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ");
           )
         }
         {
-          profiles.map(({ network, url }) => {
-            const Icon = SOCIAL_ICONS[network];
+          socialProfiles.map(({ network, url }) => {
+            const Icon = socialIcons[network];
 
             return (
               <a
@@ -77,104 +76,134 @@ const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ");
       </footer>
     </div>
     <figure>
-      <img src={image} alt={name} />
+      <img
+        src={image}
+        alt={`Retrato de ${name}`}
+        width="148"
+        height="148"
+        loading="eager"
+      />
     </figure>
   </div>
 </Section>
 
 <style>
   .container {
-    display: flex;
-    flex-direction: row;
     align-items: center;
+    display: flex;
+    gap: 2rem;
     justify-content: space-between;
-    gap: 1rem;
   }
 
   .info {
+    align-items: flex-start;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    padding-right: 32px;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .eyebrow {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
 
   h1 {
-    font-size: 2rem;
+    font-size: clamp(2rem, 6vw, 3rem);
+    letter-spacing: -0.05em;
   }
 
   h2 {
-    color: #444;
-    font-weight: 500;
-    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    font-weight: 450;
     text-wrap: balance;
+  }
+
+  .location {
+    align-items: center;
+    color: var(--text-subtle);
+    display: flex;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    gap: 0.4rem;
+  }
+
+  figure {
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  figure::before {
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    content: "";
+    inset: -7px;
+    position: absolute;
   }
 
   img {
     aspect-ratio: 1 / 1;
+    background: var(--surface);
+    border-radius: 18px;
+    display: block;
     object-fit: cover;
-    width: 128px;
-    border-radius: 16px;
-  }
-
-  span {
-    color: #666;
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 0.85rem;
-    letter-spacing: -0.05rem;
+    width: clamp(104px, 22vw, 148px);
   }
 
   footer {
-    color: #555;
-    font-size: 0.65rem;
     display: flex;
-    gap: 4px;
-    margin-top: 8px;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
   }
 
   footer a {
-    color: #777;
-    display: inline-flex;
     align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-muted);
+    display: inline-flex;
+    height: 40px;
     justify-content: center;
-    border: 1px solid #eee;
-    padding: 4px;
-    height: 32px;
-    width: 32px;
-    border-radius: 6px;
-    transition: all 0.3s ease;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+    width: 40px;
   }
 
   footer a:hover {
-    background: #eee;
-    border: 1px solid #ddd;
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  footer.print {
+    color: var(--text-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
   }
 
   @media (width <= 700px) {
     .container {
       flex-direction: column-reverse;
-    }
-
-    .info {
-      justify-content: center;
-      align-items: center;
-      padding-right: 0;
+      gap: 1.5rem;
       text-align: center;
     }
 
-    figure {
-      display: flex;
-      justify-content: center;
+    .info {
       align-items: center;
     }
 
-    h2 {
-      text-wrap: balance;
-    }
-
-    figure {
-      margin: 0 auto;
+    footer {
+      justify-content: center;
     }
   }
 </style>
